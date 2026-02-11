@@ -1,0 +1,21 @@
+[package]
+name = "fakeusbtester"
+version = "1.20.0"
+edition = "2021"
+authors = ["Philippe TEMESI"]
+description = "Linux USB storage tester with fraud detection"
+license = "MIT"
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+colored = "2"
+rand = "0.8"
+indicatif = "0.17"
+nix = { version = "0.27", features = ["fs", "user"] }
+libc = "0.2"
+ctrlc = "3.4"
+
+[profile.release]
+opt-level = 3
+lto = true
+strip = true
